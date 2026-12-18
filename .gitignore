@@ -1,0 +1,19 @@
+# macOS & Python caches
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Raw & processed grantee project data (100MB+, private/institutional)
+data/
+
+# Generated portfolio reports, matrices, tables, and compiled PDFs/DOCX
+doc/data/
+doc/build/
+doc/tables/
+doc/sections/
+doc/figures/
+doc/main.tex
+doc/preamble.tex

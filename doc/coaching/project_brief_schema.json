@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ResearcherCoachingBriefData",
+  "description": "Schema สำหรับจัดเก็บข้อมูลรายโครงการเพื่อนำไปสร้างเอกสาร Researcher Coaching Brief (.docx)",
+  "type": "object",
+  "required": [
+    "project_id",
+    "nriis_code",
+    "project_title",
+    "program_group",
+    "risk_tier",
+    "archetype_group",
+    "audit_scores",
+    "cba_comparison",
+    "action_checklist"
+  ],
+  "properties": {
+    "project_id": { "type": "string" },
+    "nriis_code": { "type": "string" },
+    "project_title": { "type": "string" },
+    "researcher_name": { "type": "string" },
+    "institution": { "type": "string" },
+    "program_group": { "type": "string" },
+    "risk_tier": {
+      "type": "string",
+      "enum": ["Critical", "High", "Moderate", "Low", "Incomplete-Data"]
+    },
+    "archetype_group": {
+      "type": "string",
+      "enum": ["R1", "R2", "R3", "R4", "R5"],
+      "description": "R1: Aggressive Optimist, R2: Arithmetic/Template, R3: Hidden Deficit, R4: Siloed Disconnect, R5: High Performer"
+    },
+    "audit_scores": {
+      "type": "object",
+      "properties": {
+        "cba_error_score": { "type": "number" },
+        "ip_misalignment_score": { "type": "number" },
+        "total_severity_score": { "type": "number" },
+        "audit_badge": { "type": "string" }
+      },
+      "required": ["cba_error_score", "ip_misalignment_score", "total_severity_score"]
+    },
+    "cba_comparison": {
+      "type": "object",
+      "properties": {
+        "reported_npv": { "type": ["number", "null"] },
+        "reported_bcr": { "type": ["number", "null"] },
+        "level1_npv": { "type": ["number", "null"] },
+        "level1_bcr": { "type": ["number", "null"] },
+        "level2b_npv": { "type": ["number", "null"] },
+        "level2b_bcr": { "type": ["number", "null"] },
+        "is_sign_flip": { "type": "boolean" },
+        "is_time_unit_error": { "type": "boolean" },
+        "is_outlier": { "type": "boolean" }
+      }
+    },
+    "key_findings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "action_checklist": {
+      "type": "object",
+      "properties": {
+        "cba_fixes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item": { "type": "string" },
+              "issue": { "type": "string" },
+              "recommended_fix": { "type": "string" }
+            },
+            "required": ["item", "issue", "recommended_fix"]
+          }
+        },
+        "ip_fixes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "component": { "type": "string" },
+              "issue": { "type": "string" },
+              "recommended_fix": { "type": "string" }
+            },
+            "required": ["component", "issue", "recommended_fix"]
+          }
+        }
+      },
+      "required": ["cba_fixes", "ip_fixes"]
+    }
+  }
+}
